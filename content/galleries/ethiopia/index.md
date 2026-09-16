@@ -1,5 +1,5 @@
 ---
-title: 'Ethiopia (2014)'
+title: 'Ethiopia'
 date: 2014-11-01
 weight: 30
 cover: 5.jpg

@@ -11,12 +11,15 @@ n=$(ls content/galleries/padania/*.jpg 2>/dev/null | wc -l)
 [ "$n" -eq 8 ]   && ok "padania has 8 images"    || no "padania images (got $n, want 8)"
 
 # front matter normalised
-contains content/galleries/ethiopia/index.md "title: Ethiopia"        "ethiopia title"
+contains content/galleries/ethiopia/index.md "title: 'Ethiopia'"            "ethiopia title normalised"
+contains content/galleries/mongolia/index.md "title: 'Mongolia'"            "mongolia title normalised"
+contains content/galleries/padania/index.md  "title: 'Padania landscape'"   "padania title normalised"
 contains content/galleries/ethiopia/index.md "cover: 5.jpg"           "ethiopia cover"
-contains content/galleries/ethiopia/index.md "Economopoulos"          "ethiopia summary carried over"
+contains content/galleries/ethiopia/index.md "Economopulos"                 "ethiopia summary carried over verbatim"
 contains content/galleries/ethiopia/index.md "Addis Abeba"            "ethiopia caption normalised from 'titolo'"
 contains content/galleries/mongolia/index.md "cover: 20160709-IMG_2630-Modifica.jpg" "mongolia cover"
 contains content/galleries/padania/index.md  "colata di cemento"      "padania summary carried over"
+contains content/galleries/padania/index.md  "status: 'in progress'"        "padania status preserved"
 
 # the empty placeholder entries must not survive
 lacks content/galleries/mongolia/index.md "src: ''"  "mongolia has no empty placeholder resource"

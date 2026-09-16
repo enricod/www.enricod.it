@@ -6,7 +6,10 @@ The three source JSON files disagree with each other:
   - mongolia and padania use  caption/description
   - mongolia has no top-level desc
   - mongolia and padania carry one placeholder image entry of empty strings
-This normalises all of that.
+
+Gallery titles are not derived from the raw JSON 'nome' field (which is inconsistent:
+lowercase 'mongolia', parenthetical years, duplicative of the 'date' metadata). Instead,
+titles are explicit in META. This normalises all schemas to a consistent front matter.
 """
 import json
 import shutil
@@ -18,9 +21,10 @@ DST = Path("content/galleries")
 # Ordering on /galleries/ and a date for each body of work.
 # Reverse chronological, with the in-progress essay first.
 META = {
-    "padania":  {"weight": 10, "date": "2016-01-01"},
-    "mongolia": {"weight": 20, "date": "2016-07-09"},
-    "ethiopia": {"weight": 30, "date": "2014-11-01"},
+    "padania":  {"weight": 10, "date": "2016-01-01", "title": "Padania landscape",
+                 "status": "in progress"},
+    "mongolia": {"weight": 20, "date": "2016-07-09", "title": "Mongolia"},
+    "ethiopia": {"weight": 30, "date": "2014-11-01", "title": "Ethiopia"},
 }
 
 
@@ -72,10 +76,12 @@ def main():
             resources.append((filename, cap))
 
         lines = ["---"]
-        lines.append(f"title: {yaml_str(data['nome'].strip())}")
+        lines.append(f"title: {yaml_str(meta['title'])}")
         lines.append(f"date: {meta['date']}")
         lines.append(f"weight: {meta['weight']}")
         lines.append(f"cover: {data['coverImage'].strip()}")
+        if meta.get("status"):
+            lines.append(f"status: {yaml_str(meta['status'])}")
         summary = (data.get("desc") or "").strip()
         if summary:
             lines.append(f"summary: {yaml_str(summary)}")
