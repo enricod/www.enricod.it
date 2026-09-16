@@ -99,3 +99,21 @@ body {
   margin-top: 6px; text-align: center; font-size: 10px; letter-spacing: .2em;
   color: var(--mute); font-variant-numeric: tabular-nums;
 }
+
+.covers {
+  display: flex; flex-wrap: wrap; gap: 26px;
+  padding: 28px var(--pad) 60px; align-items: flex-start;
+}
+.cover {
+  flex: var(--ar) 1 calc(var(--ar) * 230px);
+  text-decoration: none; color: var(--ink);
+}
+.cover img {
+  width: 100%; height: auto; aspect-ratio: var(--ar);
+  object-fit: cover; display: block; border: 2px solid var(--ink);
+}
+.cover .t { margin-top: 12px; font-size: 12px; }
+.cover .n {
+  margin-top: 4px; font-size: 9.5px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--mute);
+}

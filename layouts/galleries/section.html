@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="head">
+  <h1>{{ .Title }}</h1>
+  <div class="meta">{{ len .Pages }} bodies of work</div>
+</div>
+<div class="covers">
+  {{ range $page := .Pages.ByWeight }}
+    {{ $cover := $page.Resources.GetMatch $page.Params.cover }}
+    {{ if $cover }}
+      {{ $ar := div (float $cover.Width) (float $cover.Height) }}
+      <a class="cover" href="{{ $page.RelPermalink }}" style="--ar:{{ printf "%.4f" $ar }}">
+        {{ partial "imageset.html" (dict
+            "img" $cover "widths" (slice 400 800 1200)
+            "alt" (printf "%s — cover" $page.Title)
+            "sizes" "(max-width: 760px) 100vw, 400px") }}
+        <div class="t">{{ $page.Title }}</div>
+        <div class="n">{{ len ($page.Resources.ByType "image") }} photographs</div>
+      </a>
+    {{ else }}
+      {{ errorf "gallery %q: cover %q not found" $page.Title $page.Params.cover }}
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}
