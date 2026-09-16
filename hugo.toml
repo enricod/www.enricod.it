@@ -1,0 +1,18 @@
+baseURL = 'https://www.enricod.it/'
+languageCode = 'en'
+title = 'Enrico Donelli'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term', 'rss']
+
+[params]
+  description = 'Photographs by Enrico Donelli. Brescia, Italy.'
+
+[imaging]
+  quality = 82
+  resampleFilter = 'Lanczos'
+  [imaging.exif]
+    disableDate = true
+    disableLatLong = true
+
+[markup.goldmark.renderer]
+  unsafe = false
