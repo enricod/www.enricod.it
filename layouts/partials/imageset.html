@@ -1,0 +1,29 @@
+{{- $img := .img -}}
+{{- $widths := .widths | default (slice 600 1000 1600) -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $extra := .extra | default "" -}}
+
+{{/* Never upscale: drop any candidate wider than the source. */}}
+{{- $usable := slice -}}
+{{- range $widths -}}
+  {{- if le . $img.Width -}}{{- $usable = $usable | append . -}}{{- end -}}
+{{- end -}}
+{{- if not $usable -}}{{- $usable = slice $img.Width -}}{{- end -}}
+
+{{- $set := slice -}}
+{{- $fallback := "" -}}
+{{- $fw := 0 -}}
+{{- $fh := 0 -}}
+{{- range $usable -}}
+  {{- $r := $img.Resize (printf "%dx webp" .) -}}
+  {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+  {{- $fallback = $r.RelPermalink -}}
+  {{- $fw = $r.Width -}}
+  {{- $fh = $r.Height -}}
+{{- end -}}
+
+<img src="{{ $fallback }}" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}"
+     width="{{ $fw }}" height="{{ $fh }}" alt="{{ $alt }}"
+     {{ with $class }}class="{{ . }}"{{ end }} loading="lazy" decoding="async" {{ $extra | safeHTMLAttr }}>

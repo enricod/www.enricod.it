@@ -70,3 +70,32 @@ body {
 }
 .foot a { color: var(--mute); text-decoration: none; }
 .foot a:hover { color: var(--ink); }
+
+.stage {
+  display: flex; align-items: center; justify-content: center; gap: 34px;
+  padding: 30px var(--pad) 0; min-height: calc(100vh - 230px);
+}
+.prints { max-width: 880px; width: 100%; position: relative; }
+.slide { display: none; }
+.slide.on { display: block; }
+
+.arrow {
+  flex: none; background: none; border: none; cursor: pointer; padding: 14px 6px;
+  font-size: 38px; line-height: 1; font-weight: 300; color: var(--ink);
+  font-family: inherit; opacity: .75; transition: opacity .15s;
+}
+.arrow:hover, .arrow:focus-visible { opacity: 1; }
+
+.print { margin: 0; }
+.print img {
+  width: 100%; height: auto; display: block;
+  border: var(--frame) solid var(--ink);
+}
+.caption {
+  margin-top: 16px; text-align: center; font-size: 10px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--mute);
+}
+.counter {
+  margin-top: 6px; text-align: center; font-size: 10px; letter-spacing: .2em;
+  color: var(--mute); font-variant-numeric: tabular-nums;
+}
