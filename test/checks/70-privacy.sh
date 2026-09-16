@@ -10,16 +10,40 @@ for host in fonts.googleapis.com fonts.gstatic.com google-analytics.com \
 done
 
 # No externally-loaded assets. Only <a href> navigations may point off-site
-# (the Instagram and Flickr links in the footer), so test src= and <link> only.
-if grep -rqE 'src="https?://' public/ 2>/dev/null; then
-  no "no external script or image sources"
+# (the Instagram and Flickr links in the footer), so asset-loading attributes,
+# CSS fetches and resource hints are each tested specifically.
+
+if grep -rqE '(src|srcset|data-src)="https?://' public/ 2>/dev/null; then
+  no "no external script, image or media sources"
 else
-  ok "no external script or image sources"
+  ok "no external script, image or media sources"
 fi
+
 if grep -rqE '<link[^>]+href="https?://' public/ 2>/dev/null; then
   no "no external stylesheets or fonts"
 else
   ok "no external stylesheets or fonts"
+fi
+
+# protocol-relative URLs inherit the page scheme and still leave the origin
+if grep -rqE '(src|srcset|href)="//' public/ 2>/dev/null; then
+  no "no protocol-relative asset URLs"
+else
+  ok "no protocol-relative asset URLs"
+fi
+
+# CSS can fetch across origins with no HTML attribute involved at all
+if grep -rqE '@import[^;]*(https?:)?//|url\(\s*["'"'"']?\s*(https?:)?//' public/ 2>/dev/null; then
+  no "no cross-origin CSS @import or url()"
+else
+  ok "no cross-origin CSS @import or url()"
+fi
+
+# a resource hint opens a connection to another host with no asset attached
+if grep -rqE 'rel="(preconnect|dns-prefetch)"' public/ 2>/dev/null; then
+  no "no preconnect or dns-prefetch hints"
+else
+  ok "no preconnect or dns-prefetch hints"
 fi
 
 have_file public/fonts/InterVariable.woff2 "Inter is self-hosted"
