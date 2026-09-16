@@ -23,3 +23,10 @@ lacks public/galleries/ethiopia/index.html 'jquery'        "no jQuery"
 # Ruling 2: meta line prefers a gallery's status over its year
 contains public/galleries/padania/index.html  "8 photographs — in progress" "padania meta shows its status, not a year"
 contains public/galleries/ethiopia/index.html "21 photographs — 2014"       "ethiopia meta shows its year"
+
+# caption/alt fallback: never leak a raw filename
+lacks    public/galleries/mongolia/index.html 'data-caption="20160'   "captions are never raw filenames"
+lacks    public/galleries/mongolia/index.html 'alt="20160'            "alt text is never a raw filename"
+contains public/galleries/mongolia/index.html 'photograph 1 of 105'   "uncaptioned images get a positional alt"
+contains public/galleries/ethiopia/index.html 'alt="Addis Abeba"'     "an explicit caption still wins"
+contains public/galleries/ethiopia/index.html 'data-caption="wedding in Harar"' "explicit captions reach the lightbox"

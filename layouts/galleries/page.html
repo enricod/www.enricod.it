@@ -11,14 +11,17 @@
   {{ range $i, $img := $images }}
     {{ $ar := div (float $img.Width) (float $img.Height) }}
     {{ $full := $img.Resize (printf "%dx webp" (cond (gt $img.Width 1400) 1400 $img.Width)) }}
-    {{/* Captions are optional; fall back to the gallery title so alt is never empty. */}}
-    {{ $alt := $img.Title }}
-    {{ if not $alt }}{{ $alt = $.Title }}{{ end }}
+    {{/* Hugo defaults a resource's .Title to its filename, so testing for an
+         empty title never fires. Compare against .Name to find a real caption. */}}
+    {{ $caption := "" }}
+    {{ if ne $img.Title $img.Name }}{{ $caption = $img.Title }}{{ end }}
+    {{ $alt := $caption }}
+    {{ if not $alt }}{{ $alt = printf "%s — photograph %d of %d" $.Title (add $i 1) (len $images) }}{{ end }}
     <a class="tile" href="{{ $full.RelPermalink }}"
        style="--ar:{{ printf "%.4f" $ar }}"
        data-index="{{ $i }}"
        data-full="{{ $full.RelPermalink }}"
-       data-caption="{{ $alt }}">
+       data-caption="{{ $caption | default $.Title }}">
       {{ partial "imageset.html" (dict
           "img" $img "widths" (slice 300 600 900)
           "alt" $alt
