@@ -146,3 +146,23 @@ body {
   font-family: inherit; opacity: .7;
 }
 .lb-close:hover { opacity: 1; }
+
+@media (max-width: 760px) {
+  :root { --pad: 20px; }
+  .bar { flex-direction: column; gap: 12px; align-items: flex-start; padding: 18px var(--pad) 14px; }
+  .stage { flex-direction: column; gap: 14px; padding: 20px var(--pad) 0; min-height: 0; }
+  .stage .arrow { font-size: 30px; }
+  .prints { order: -1; }
+  .justified { gap: 6px; }
+  .tile { flex: var(--ar) 1 calc(var(--ar) * 120px); }
+  .lightbox { flex-direction: column; gap: 14px; padding: 20px; }
+  .lightbox img { max-height: 62vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+.arrow:focus-visible, .nav a:focus-visible, .tile:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 3px;
+}
