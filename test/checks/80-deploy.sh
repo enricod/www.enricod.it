@@ -14,3 +14,8 @@ for g in ethiopia mongolia padania; do
 done
 
 contains deploy/post-receive 'hugo' "hook builds the site"
+
+# deployment robustness
+contains deploy/post-receive 'cleanDestinationDir' "deploy removes orphaned output"
+contains deploy/nginx.conf   '\.(css|js)$'         "only fingerprinted assets are cached immutable"
+contains docs/DEPLOY.md      'scp -r deploy'       "runbook says how to get the files onto the VPS"

@@ -14,7 +14,7 @@ while read -r _old _new ref; do
 
   echo "-- building"
   cd "$WORKTREE"
-  hugo --quiet --gc --minify
+  hugo --gc --minify --cleanDestinationDir
 
   echo "-- done: $(date -Is)"
 done

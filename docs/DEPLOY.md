@@ -15,17 +15,24 @@ Fedora/RHEL: `dnf install hugo`. Debian/Ubuntu: the distribution package is
 often too old — take the `_extended_` `.deb` from
 https://github.com/gohugoio/hugo/releases and pin the version.
 
+From your laptop, get the deployment files onto the VPS:
+
+```bash
+# From your laptop — the VPS has no copy of the repo yet:
+scp -r deploy <user>@<host>:/tmp/enricod-deploy
+```
+
 Create the bare repo and the working tree:
 
 ```bash
 sudo mkdir -p /srv/git/enricod.git /var/www/enricod
 sudo chown -R "$USER" /srv/git/enricod.git /var/www/enricod
 git init --bare /srv/git/enricod.git
-cp deploy/post-receive /srv/git/enricod.git/hooks/post-receive
-chmod +x /srv/git/enricod.git/hooks/post-receive
+install -m 755 /tmp/enricod-deploy/post-receive /srv/git/enricod.git/hooks/post-receive
+rm -rf /tmp/enricod-deploy
 ```
 
-nginx: copy the `map` block from `deploy/nginx.conf` into `http{}` (usually
+nginx: copy the `map` block from `/tmp/enricod-deploy/nginx.conf` into `http{}` (usually
 `/etc/nginx/nginx.conf` or a file in `conf.d/`), and the `server` block into
 the site config. Point `root` at `/var/www/enricod/public`. Then:
 
