@@ -7,7 +7,9 @@
       "img" $img
       "widths" (slice 600 1000 1600)
       "alt" ($caption | default "Photograph by Enrico Donelli")
-      "sizes" "(max-width: 760px) 100vw, 880px") }}
+      "sizes" "(max-width: 760px) 100vw, 880px"
+      "loading" (cond (eq $index 0) "eager" "lazy")
+      "extra" (cond (eq $index 0) "fetchpriority=\"high\"" "")) }}
   {{ with $caption }}<figcaption class="caption">{{ . }}</figcaption>{{ end }}
   {{ if $total }}<div class="counter">{{ printf "%02d" (add $index 1) }} / {{ printf "%02d" $total }}</div>{{ end }}
 </figure>

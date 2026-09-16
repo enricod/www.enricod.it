@@ -4,6 +4,7 @@
 {{- $class := .class | default "" -}}
 {{- $sizes := .sizes | default "100vw" -}}
 {{- $extra := .extra | default "" -}}
+{{- $loading := .loading | default "lazy" -}}
 
 {{/* Never upscale: drop any candidate wider than the source. */}}
 {{- $usable := slice -}}
@@ -26,4 +27,4 @@
 
 <img src="{{ $fallback }}" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}"
      width="{{ $fw }}" height="{{ $fh }}" alt="{{ $alt }}"
-     {{ with $class }}class="{{ . }}"{{ end }} loading="lazy" decoding="async" {{ $extra | safeHTMLAttr }}>
+     {{ with $class }}class="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async" {{ $extra | safeHTMLAttr }}>
