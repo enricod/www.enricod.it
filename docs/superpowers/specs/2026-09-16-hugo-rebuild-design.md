@@ -18,7 +18,7 @@ tooling — but it must not foreclose the web admin planned for the near future.
 | Area | Decision |
 |---|---|
 | Generator | Hugo (extended), replacing PHP + Smarty entirely |
-| Hosting | Existing VPS, nginx, serving static files |
+| Hosting | ~~Existing VPS, nginx~~ → hosting condiviso TopHost, FTP su TLS (vedi correzione in *Build and deploy*) |
 | Visual direction | "Gallery White" — white ground, small letterspaced type, images given the room |
 | Homepage | One centred print, not full-bleed, 3px dark frame, prev/next arrows in the white margin |
 | Autoplay | Removed (currently 5s). Manual advance only |
@@ -173,6 +173,25 @@ Direct links to image *files* under `/photographs/…` will 404. **Decided: no
 rewrite.** These are hotlinks rather than pages, and are left to fall away.
 
 ## Build and deploy
+
+> **Correzione, 2026-09-16 (dopo la prima pubblicazione).** Questa sezione è
+> sbagliata e resta qui solo come registro della decisione presa.
+>
+> Era costruita sulla premessa di un "VPS che controllo", indicata durante il
+> brainstorming. Il sito sta in realtà su **hosting condiviso TopHost**:
+> `ftp.enricod.it` e `www.enricod.it` sono la stessa macchina
+> (`w-06.th.seeweb.it`), la porta 22 è chiusa, non c'è shell. Niente di quanto
+> descritto qui sotto è realizzabile: non si può installare Hugo sul server, non
+> si può toccare nginx, non esiste un `git push` che ricostruisca il sito.
+>
+> La procedura reale è in **[docs/DEPLOY.md](../../DEPLOY.md)**: build in
+> locale, caricamento via FTP su TLS con `deploy/ftp-deploy.py`, redirect in
+> `.htaccess` invece che in `nginx.conf`.
+>
+> Conseguenza sull'interfaccia di amministrazione descritta più avanti: su
+> questo hosting **non è realizzabile come progettata**, perché richiede Hugo
+> sul server per ricostruire il sito dopo un caricamento. Servirebbe spostare
+> il sito su una macchina con shell propria.
 
 Hugo is installed **on the VPS**. A bare repo there takes a `git push`, and a
 `post-receive` hook runs `hugo`, writing to the directory nginx serves. `git push`

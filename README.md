@@ -42,7 +42,14 @@ captions, it does not reorder.
 
 ## Deploying
 
-`git push vps main`. See [docs/DEPLOY.md](docs/DEPLOY.md).
+Shared hosting (TopHost), FTP over TLS — the build happens locally:
+
+```bash
+python3 deploy/ftp-deploy.py --dry-run   # show what it would do
+python3 deploy/ftp-deploy.py             # publish
+```
+
+See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Documents
 
