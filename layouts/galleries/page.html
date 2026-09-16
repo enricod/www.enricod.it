@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{ $images := .Resources.ByType "image" }}
+<div class="head">
+  <a class="back" href="/galleries/">&larr; Galleries</a>
+  <h1>{{ .Title }}</h1>
+  <div class="meta">{{ len $images }} photographs{{ with .Params.status }} — {{ . }}{{ else }}{{ with .Date }}{{ if not .IsZero }} — {{ .Format "2006" }}{{ end }}{{ end }}{{ end }}</div>
+  {{ with .Params.summary }}<p class="intro">{{ . }}</p>{{ end }}
+</div>
+
+<div class="justified" id="grid">
+  {{ range $i, $img := $images }}
+    {{ $ar := div (float $img.Width) (float $img.Height) }}
+    {{ $full := $img.Resize (printf "%dx webp" (cond (gt $img.Width 1400) 1400 $img.Width)) }}
+    {{/* Captions are optional; fall back to the gallery title so alt is never empty. */}}
+    {{ $alt := $img.Title }}
+    {{ if not $alt }}{{ $alt = $.Title }}{{ end }}
+    <a class="tile" href="{{ $full.RelPermalink }}"
+       style="--ar:{{ printf "%.4f" $ar }}"
+       data-index="{{ $i }}"
+       data-full="{{ $full.RelPermalink }}"
+       data-caption="{{ $alt }}">
+      {{ partial "imageset.html" (dict
+          "img" $img "widths" (slice 300 600 900)
+          "alt" $alt
+          "sizes" "(max-width: 760px) 45vw, 300px") }}
+    </a>
+  {{ end }}
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="arrow" type="button" data-lb="-1" aria-label="Previous photograph">&lsaquo;</button>
+  <figure class="print">
+    <img id="lb-img" src="" alt="Photograph">
+    <figcaption class="caption" id="lb-cap"></figcaption>
+    <div class="counter" id="lb-num"></div>
+  </figure>
+  <button class="arrow" type="button" data-lb="1" aria-label="Next photograph">&rsaquo;</button>
+</div>
+{{ end }}

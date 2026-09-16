@@ -1,5 +1,5 @@
 baseURL = 'https://www.enricod.it/'
-languageCode = 'en'
+locale = 'en'
 title = 'Enrico Donelli'
 enableRobotsTXT = true
 disableKinds = ['taxonomy', 'term', 'rss']

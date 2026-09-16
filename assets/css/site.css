@@ -117,3 +117,32 @@ body {
   margin-top: 4px; font-size: 9.5px; letter-spacing: .18em;
   text-transform: uppercase; color: var(--mute);
 }
+
+.back {
+  display: inline-block; margin-bottom: 16px; font-size: 9.5px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--mute); text-decoration: none;
+}
+.back:hover { color: var(--ink); }
+
+.justified { display: flex; flex-wrap: wrap; gap: 10px; padding: 28px var(--pad) 60px; }
+.justified::after { content: ''; flex-grow: 999999; }
+.tile { flex: var(--ar) 1 calc(var(--ar) * 190px); display: block; cursor: pointer; }
+.tile img {
+  width: 100%; height: auto; aspect-ratio: var(--ar);
+  object-fit: cover; display: block; border: 2px solid var(--ink);
+}
+
+.lightbox {
+  position: fixed; inset: 0; background: rgba(255, 255, 255, .985); z-index: 100;
+  display: none; align-items: center; justify-content: center; gap: 34px; padding: 40px;
+}
+.lightbox.on { display: flex; }
+.lightbox .print { max-width: min(1000px, 88vw); }
+.lightbox img { max-height: 76vh; width: auto; max-width: 100%; margin: 0 auto; }
+.lb-close {
+  position: absolute; top: 24px; right: 36px; background: none; border: none;
+  cursor: pointer; font-size: 26px; font-weight: 300; color: var(--ink);
+  font-family: inherit; opacity: .7;
+}
+.lb-close:hover { opacity: 1; }
