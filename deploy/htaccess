@@ -1,56 +1,49 @@
 # .htaccess — redirect dai vecchi indirizzi PHP al sito Hugo.
 #
-# Da caricare nella docroot RINOMINANDOLO in .htaccess (col punto davanti).
+# Va nella docroot (/htdocs sull'hosting TopHost) col nome .htaccess.
 #
-# Sostituisce deploy/nginx.conf quando il sito sta su hosting condiviso senza
-# accesso alla configurazione di nginx. Le regole sono le stesse, tradotte in
-# Apache/mod_rewrite: servono perché il sito è indicizzato dal 2016 e i vecchi
-# indirizzi .php non devono morire.
+# Sostituisce deploy/nginx.conf: il sito sta su hosting condiviso TopHost,
+# senza shell e senza accesso alla configurazione di nginx. Le regole sono
+# le stesse, tradotte in Apache/mod_rewrite. Servono perché il sito è
+# indicizzato dal 2016 e i vecchi indirizzi .php non devono morire.
 #
-# NOTA: funziona solo se l'hosting esegue Apache (anche dietro a nginx) e
-# permette gli override. Verifica prima con la procedura in fondo al file.
+# Verificato sul server il 2026-09-16: gli override sono attivi e una regola
+# di prova ha restituito 301 correttamente.
 
-# Serve index.html, non index.php, come pagina predefinita.
+# Serve index.html come pagina predefinita al posto del vecchio index.php.
 DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Riattiva le regole rewrite del livello superiore (fra cui il redirect
+# http->https dell'hosting), che 'RewriteEngine On' in un .htaccess
+# altrimenti scarta.
+RewriteOptions Inherit
+
+# Le destinazioni sono assolute e in https di proposito. Apache sta dietro
+# un terminatore TLS e non sa di essere su HTTPS: con una destinazione
+# relativa costruirebbe un Location in http://, che l'host poi rigira su
+# https con un secondo 301. Un salto solo è meglio di due.
+
 # /gallery.php?g=<nome>  ->  /galleries/<nome>/
-# La query string non si può intercettare in RewriteRule: serve RewriteCond.
+# La query string non è visibile a RewriteRule: serve RewriteCond.
 # Il "?" finale nella destinazione scarta la query originale.
 RewriteCond %{QUERY_STRING} (^|&)g=(ethiopia|mongolia|padania)(&|$)
-RewriteRule ^gallery\.php$ /galleries/%2/? [R=301,L]
+RewriteRule ^gallery\.php$ https://www.enricod.it/galleries/%2/? [R=301,L]
 
-# /gallery.php senza parametro, o con una galleria che non esiste
-RewriteRule ^gallery\.php$ /galleries/? [R=301,L]
+# /gallery.php senza parametro, o con una galleria inesistente
+RewriteRule ^gallery\.php$ https://www.enricod.it/galleries/? [R=301,L]
 
 # Le tre pagine restanti
-RewriteRule ^index\.php$     /?          [R=301,L]
-RewriteRule ^galleries\.php$ /galleries/ [R=301,L]
-RewriteRule ^about\.php$     /about/     [R=301,L]
+RewriteRule ^index\.php$     https://www.enricod.it/?          [R=301,L]
+RewriteRule ^galleries\.php$ https://www.enricod.it/galleries/ [R=301,L]
+RewriteRule ^about\.php$     https://www.enricod.it/about/     [R=301,L]
 </IfModule>
 
 # I vecchi link diretti alle immagini sotto /photographs/... restano 404,
 # come deciso in fase di progetto. Se cambi idea, queste due righe li
-# recuperano (i file esistono con lo stesso nome sotto i nuovi percorsi):
+# recuperano — i file esistono con lo stesso nome sotto i nuovi percorsi:
 #
-#   RewriteRule ^photographs/galleries/([^/]+)/small/(.+\.jpg)$ /galleries/$1/$2 [R=301,L]
-#   RewriteRule ^photographs/portfolio/(.+\.jpg)$               /portfolio/$1    [R=301,L]
-
-# --- COME VERIFICARE CHE .htaccess SIA ATTIVO -------------------------------
-#
-# Prima di caricare tutto il sito, prova solo questo file:
-#
-#   1. carica questo file nella docroot col nome .htaccess
-#   2. dal tuo terminale:
-#
-#        curl -sI "https://www.enricod.it/about.php" | head -2
-#
-#   3. se risponde "301" e "location: /about/", gli override funzionano.
-#      Se risponde "200" e vedi ancora il vecchio sito, Apache non li legge:
-#      dillo e cerchiamo un'altra strada.
-#
-# Attenzione: finché il sito nuovo non è caricato, /about/ non esiste ancora,
-# quindi dopo il redirect otterrai un 404. È normale: a questo punto stai
-# verificando solo che il 301 parta.
+#   RewriteRule ^photographs/galleries/([^/]+)/small/(.+\.jpg)$ https://www.enricod.it/galleries/$1/$2 [R=301,L]
+#   RewriteRule ^photographs/portfolio/(.+\.jpg)$               https://www.enricod.it/portfolio/$1    [R=301,L]
