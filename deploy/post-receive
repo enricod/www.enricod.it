@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Build the site on push. Install as hooks/post-receive in the bare repo.
+set -euo pipefail
+
+WORKTREE=/var/www/enricod
+GITDIR=/srv/git/enricod.git
+BRANCH=main
+
+while read -r _old _new ref; do
+  [ "$ref" = "refs/heads/$BRANCH" ] || continue
+
+  echo "-- checking out $BRANCH"
+  git --work-tree="$WORKTREE" --git-dir="$GITDIR" checkout -f "$BRANCH"
+
+  echo "-- building"
+  cd "$WORKTREE"
+  hugo --quiet --gc --minify
+
+  echo "-- done: $(date -Is)"
+done
