@@ -19,6 +19,7 @@ contains assets/css/site.css '@media' "responsive rules present"
 contains assets/css/site.css '@media (max-width: 760px)'  "narrow-viewport rules exist"
 contains public/index.html   'width=device-width'         "viewport meta is present"
 contains assets/css/site.css 'flex-wrap: wrap'            "the gallery grid wraps rather than overflowing"
+contains assets/css/site.css 'calc(var(--ar) * 140px)'    "galleries-index covers are tuned for narrow viewports"
 if grep -oE 'min-width: *[0-9]+px' assets/css/site.css | grep -oE '[0-9]+' | awk '$1 > 400 {found=1} END {exit !found}'; then
   no "no min-width wider than a 400px viewport"
 else

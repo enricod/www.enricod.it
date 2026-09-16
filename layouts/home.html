@@ -2,7 +2,6 @@
 {{ $portfolio := site.GetPage "portfolio" }}
 {{ $images := $portfolio.Resources.ByType "image" }}
 <main class="stage" id="stage">
-  <button class="arrow" type="button" data-step="-1" aria-label="Previous photograph">&lsaquo;</button>
   <div class="prints">
     {{ range $i, $img := $images }}
     <div class="slide{{ if eq $i 0 }} on{{ end }}" data-slide="{{ $i }}">
@@ -10,6 +9,7 @@
     </div>
     {{ end }}
   </div>
+  <button class="arrow" type="button" data-step="-1" aria-label="Previous photograph">&lsaquo;</button>
   <button class="arrow" type="button" data-step="1" aria-label="Next photograph">&rsaquo;</button>
 </main>
 {{ end }}

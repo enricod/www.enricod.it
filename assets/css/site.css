@@ -85,6 +85,7 @@ body {
   font-family: inherit; opacity: .75; transition: opacity .15s;
 }
 .arrow:hover, .arrow:focus-visible { opacity: 1; }
+.stage .arrow[data-step="-1"] { order: -1; }
 
 .print { margin: 0; }
 .print img {
@@ -152,7 +153,9 @@ body {
   .bar { flex-direction: column; gap: 12px; align-items: flex-start; padding: 18px var(--pad) 14px; }
   .stage { flex-direction: column; gap: 14px; padding: 20px var(--pad) 0; min-height: 0; }
   .stage .arrow { font-size: 30px; }
-  .prints { order: -1; }
+  .stage .arrow[data-step="-1"] { order: 0; }
+  .covers { gap: 14px; }
+  .cover { flex: var(--ar) 1 calc(var(--ar) * 140px); }
   .justified { gap: 6px; }
   .tile { flex: var(--ar) 1 calc(var(--ar) * 120px); }
   .lightbox { flex-direction: column; gap: 14px; padding: 20px; }
