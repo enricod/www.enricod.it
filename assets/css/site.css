@@ -1,0 +1,72 @@
+@font-face {
+  font-family: 'InterVariable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'InterVariable';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/InterVariable-Italic.woff2') format('woff2');
+}
+
+:root {
+  --ink: #141414;
+  --paper: #ffffff;
+  --mute: #9a9a9a;
+  --frame: 3px;
+  --pad: 40px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'InterVariable', -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bar {
+  position: sticky; top: 0; z-index: 50; background: var(--paper);
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 26px var(--pad) 22px;
+}
+.brand {
+  font-size: 12px; letter-spacing: .26em; text-transform: uppercase;
+  font-weight: 500; text-decoration: none; color: var(--ink);
+}
+.nav { display: flex; gap: 26px; }
+.nav a {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  text-decoration: none; color: var(--mute);
+  padding-bottom: 2px; border-bottom: 1px solid transparent;
+}
+.nav a:hover { color: var(--ink); }
+.nav a.on { color: var(--ink); border-bottom-color: var(--ink); }
+
+.head { padding: 34px var(--pad) 0; }
+.head h1 { margin: 0; font-size: 26px; font-weight: 400; letter-spacing: -.015em; }
+.head .meta {
+  margin-top: 9px; font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--mute);
+}
+.head .intro {
+  margin: 18px 0 0; max-width: 620px; font-size: 14px;
+  line-height: 1.75; color: #4a4a4a; font-weight: 300;
+}
+.prose {
+  padding: 28px var(--pad) 60px; max-width: 560px;
+  font-size: 14px; line-height: 1.85; font-weight: 300; color: #3a3a3a;
+}
+.prose a { color: var(--ink); }
+
+.foot {
+  padding: 0 var(--pad) 34px; font-size: 9.5px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--mute); display: flex; gap: 22px;
+}
+.foot a { color: var(--mute); text-decoration: none; }
+.foot a:hover { color: var(--ink); }

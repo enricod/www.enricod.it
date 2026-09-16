@@ -95,7 +95,7 @@ resources:
 per-resource `title`. Gains over the JSON: explicit ordering via `weight`, a date,
 and optional rather than mandatory captions.
 
-`content/portfolio/` is a **headless bundle** (`_build: {render: never, list: never}`):
+`content/portfolio/` is a **headless bundle** (`build: {render: never, list: never}`):
 its images and captions are managed like any gallery, but Hugo publishes no page
 for it.
 

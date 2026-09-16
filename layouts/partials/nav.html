@@ -1,0 +1,8 @@
+<header class="bar">
+  <a class="brand" href="/">Enrico Donelli</a>
+  <nav class="nav">
+    <a href="/"{{ if .IsHome }} class="on"{{ end }}>Work</a>
+    <a href="/galleries/"{{ if hasPrefix .RelPermalink "/galleries" }} class="on"{{ end }}>Galleries</a>
+    <a href="/about/"{{ if eq .RelPermalink "/about/" }} class="on"{{ end }}>About</a>
+  </nav>
+</header>

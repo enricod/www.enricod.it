@@ -1,0 +1,10 @@
+contains public/index.html 'href="/galleries/"' "nav links to galleries"
+contains public/index.html 'href="/about/"'     "nav links to about"
+contains public/index.html 'href="/"'           "nav links home"
+count_re_is public/index.html 'class="nav"' 1   "exactly one nav"
+# the nav has exactly three items and Ethiopia is NOT one of them
+lacks public/index.html '>Ethiopia<'            "no gallery name in the nav"
+have_file public/favicon.svg                    "favicon exists"
+contains public/index.html 'rel="icon"'         "favicon is linked"
+have_file public/about/index.html               "about page builds"
+contains public/about/index.html 'Brescia'      "about page has the bio"

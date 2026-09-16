@@ -1,0 +1,8 @@
+<footer class="foot">
+  <span>Brescia, Italy</span>
+  <a href="https://www.instagram.com/edonelli" rel="noopener me">Instagram</a>
+  <a href="https://www.flickr.com/photos/enricod/" rel="noopener me">Flickr</a>
+</footer>
+{{ with resources.Get "js/viewer.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
