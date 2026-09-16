@@ -1,0 +1,56 @@
+# .htaccess — redirect dai vecchi indirizzi PHP al sito Hugo.
+#
+# Da caricare nella docroot RINOMINANDOLO in .htaccess (col punto davanti).
+#
+# Sostituisce deploy/nginx.conf quando il sito sta su hosting condiviso senza
+# accesso alla configurazione di nginx. Le regole sono le stesse, tradotte in
+# Apache/mod_rewrite: servono perché il sito è indicizzato dal 2016 e i vecchi
+# indirizzi .php non devono morire.
+#
+# NOTA: funziona solo se l'hosting esegue Apache (anche dietro a nginx) e
+# permette gli override. Verifica prima con la procedura in fondo al file.
+
+# Serve index.html, non index.php, come pagina predefinita.
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# /gallery.php?g=<nome>  ->  /galleries/<nome>/
+# La query string non si può intercettare in RewriteRule: serve RewriteCond.
+# Il "?" finale nella destinazione scarta la query originale.
+RewriteCond %{QUERY_STRING} (^|&)g=(ethiopia|mongolia|padania)(&|$)
+RewriteRule ^gallery\.php$ /galleries/%2/? [R=301,L]
+
+# /gallery.php senza parametro, o con una galleria che non esiste
+RewriteRule ^gallery\.php$ /galleries/? [R=301,L]
+
+# Le tre pagine restanti
+RewriteRule ^index\.php$     /?          [R=301,L]
+RewriteRule ^galleries\.php$ /galleries/ [R=301,L]
+RewriteRule ^about\.php$     /about/     [R=301,L]
+</IfModule>
+
+# I vecchi link diretti alle immagini sotto /photographs/... restano 404,
+# come deciso in fase di progetto. Se cambi idea, queste due righe li
+# recuperano (i file esistono con lo stesso nome sotto i nuovi percorsi):
+#
+#   RewriteRule ^photographs/galleries/([^/]+)/small/(.+\.jpg)$ /galleries/$1/$2 [R=301,L]
+#   RewriteRule ^photographs/portfolio/(.+\.jpg)$               /portfolio/$1    [R=301,L]
+
+# --- COME VERIFICARE CHE .htaccess SIA ATTIVO -------------------------------
+#
+# Prima di caricare tutto il sito, prova solo questo file:
+#
+#   1. carica questo file nella docroot col nome .htaccess
+#   2. dal tuo terminale:
+#
+#        curl -sI "https://www.enricod.it/about.php" | head -2
+#
+#   3. se risponde "301" e "location: /about/", gli override funzionano.
+#      Se risponde "200" e vedi ancora il vecchio sito, Apache non li legge:
+#      dillo e cerchiamo un'altra strada.
+#
+# Attenzione: finché il sito nuovo non è caricato, /about/ non esiste ancora,
+# quindi dopo il redirect otterrai un 404. È normale: a questo punto stai
+# verificando solo che il 301 parta.
