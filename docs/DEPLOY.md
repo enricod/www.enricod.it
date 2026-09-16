@@ -29,7 +29,6 @@ sudo mkdir -p /srv/git/enricod.git /var/www/enricod
 sudo chown -R "$USER" /srv/git/enricod.git /var/www/enricod
 git init --bare /srv/git/enricod.git
 install -m 755 /tmp/enricod-deploy/post-receive /srv/git/enricod.git/hooks/post-receive
-rm -rf /tmp/enricod-deploy
 ```
 
 nginx: copy the `map` block from `/tmp/enricod-deploy/nginx.conf` into `http{}` (usually
@@ -38,6 +37,12 @@ the site config. Point `root` at `/var/www/enricod/public`. Then:
 
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
+```
+
+Once nginx is running, the uploaded copy is no longer needed:
+
+```bash
+rm -rf /tmp/enricod-deploy
 ```
 
 ## Deploying
