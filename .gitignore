@@ -11,6 +11,3 @@
 
 # Git worktrees
 /.worktrees/
-
-# Subagent-driven development scratch
-/.superpowers/sdd/

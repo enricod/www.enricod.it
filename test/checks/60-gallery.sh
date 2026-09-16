@@ -16,7 +16,6 @@ matches public/galleries/padania/index.html  '--ar:0\.9[0-9]' "padania stays squ
 
 # lightbox wiring
 contains public/galleries/ethiopia/index.html 'data-full'  "tiles carry a full-size URL"
-have_file public/galleries/ethiopia/index.html
 lacks public/galleries/ethiopia/index.html 'blueimp'       "no blueimp-gallery"
 lacks public/galleries/ethiopia/index.html 'jquery'        "no jQuery"
 

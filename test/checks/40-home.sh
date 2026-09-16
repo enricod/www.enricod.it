@@ -1,5 +1,5 @@
 contains public/index.html 'class="print"'        "homepage renders the framed print"
-count_re_is public/index.html 'data-print-src'  7 "homepage carries all 7 portfolio frames"
+count_is public/index.html 'data-print-index="'  7 "homepage carries all 7 portfolio frames"
 contains public/index.html 'data-print-index="0"' "first frame is index 0"
 contains public/index.html 'srcset'               "responsive srcset is emitted"
 matches  public/index.html 'width="[0-9]+"'       "intrinsic width is set (no layout shift)"

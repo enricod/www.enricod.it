@@ -32,12 +32,22 @@ install -m 755 /tmp/enricod-deploy/post-receive /srv/git/enricod.git/hooks/post-
 ```
 
 nginx: copy the `map` block from `/tmp/enricod-deploy/nginx.conf` into `http{}` (usually
-`/etc/nginx/nginx.conf` or a file in `conf.d/`), and the `server` block into
-the site config. Point `root` at `/var/www/enricod/public`. Then:
+`/etc/nginx/nginx.conf` or a file in `conf.d/`). The two `server` blocks in
+`nginx.conf` (the port-80 redirect and the HTTPS site) **replace** the
+existing site config for `www.enricod.it` / `enricod.it` — they are not
+added alongside it. Delete the old PHP `root` directive and any
+`fastcgi_pass`/`php-fpm` `location` blocks for this site before installing
+the new config: leaving two `server` blocks with the same `server_name`
+means nginx picks one and emits a `conflicting server name` warning, and
+which one it picks is not something to rely on. Point `root` at
+`/var/www/enricod/public`. Then:
 
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
 ```
+
+Rollback: to redeploy an earlier commit, force-push it to the `main` ref
+the post-receive hook builds from: `git push -f vps <previous-sha>:main`.
 
 Once nginx is running, the uploaded copy is no longer needed:
 

@@ -2,7 +2,7 @@
 {{- $caption := .caption | default "" -}}
 {{- $index := .index | default 0 -}}
 {{- $total := .total | default 0 -}}
-<figure class="print" data-print-index="{{ $index }}" data-print-src="{{ $img.RelPermalink }}">
+<figure class="print" data-print-index="{{ $index }}">
   {{ partial "imageset.html" (dict
       "img" $img
       "widths" (slice 600 1000 1600)

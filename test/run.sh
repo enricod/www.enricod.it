@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 echo "== building${CLEAN:+ (clean, no cache)}"
 rm -rf public
 [ -n "${CLEAN:-}" ] && rm -rf resources/_gen
-if ! hugo --gc --panicOnWarning; then
+if ! hugo --gc --minify --panicOnWarning; then
   echo "BUILD FAILED"; exit 1
 fi
 

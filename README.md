@@ -7,6 +7,8 @@ Photographs by Enrico Donelli. A static site built with Hugo.
 Hugo **extended** 0.146 or newer (`hugo version` must print `+extended`).
 Nothing else — no Node, no PHP, no package manager.
 
+Typeface: Inter v4.1 by Rasmus Andersson, SIL OFL 1.1 (`static/fonts/OFL.txt`).
+
 ## Working on it
 
 ```bash
@@ -34,6 +36,9 @@ resources:
 
 Hugo derives every thumbnail, `srcset` entry and WebP version at build
 time. Never commit resized copies.
+
+Photographs appear in filename order; the `resources:` list only attaches
+captions, it does not reorder.
 
 ## Deploying
 

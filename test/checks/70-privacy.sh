@@ -19,10 +19,20 @@ else
   ok "no external script, image or media sources"
 fi
 
-if grep -rqE '<link[^>]+href="https?://' public/ 2>/dev/null; then
+# rel=canonical is metadata only — browsers never fetch it — and it must be
+# an absolute URL by design, so exclude it; anything else absolute is a real
+# outbound asset request.
+if grep -rhoE '<link[^>]*>' public/ 2>/dev/null | grep -v 'rel="canonical"' | grep -qE 'href="https?://'; then
   no "no external stylesheets or fonts"
 else
   ok "no external stylesheets or fonts"
+fi
+
+# the canonical link, when present, must point at our own site
+if grep -rhoE '<link[^>]*rel="canonical"[^>]*>' public/ 2>/dev/null | grep -qvE 'href="https://www\.enricod\.it/'; then
+  no "canonical links point at www.enricod.it"
+else
+  ok "canonical links point at www.enricod.it"
 fi
 
 # protocol-relative URLs inherit the page scheme and still leave the origin

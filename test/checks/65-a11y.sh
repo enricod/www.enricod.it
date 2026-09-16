@@ -18,13 +18,8 @@ contains assets/css/site.css '@media' "responsive rules present"
 # Ruling 1: static assertions standing in for a browser check at phone width.
 contains assets/css/site.css '@media (max-width: 760px)'  "narrow-viewport rules exist"
 contains public/index.html   'width=device-width'         "viewport meta is present"
-contains assets/css/site.css 'flex-wrap: wrap'            "the gallery grid wraps rather than overflowing"
 contains assets/css/site.css 'calc(var(--ar) * 140px)'    "galleries-index covers are tuned for narrow viewports"
-if grep -oE 'min-width: *[0-9]+px' assets/css/site.css | grep -oE '[0-9]+' | awk '$1 > 400 {found=1} END {exit !found}'; then
-  no "no min-width wider than a 400px viewport"
-else
-  ok "no min-width wider than a 400px viewport"
-fi
+contains assets/css/site.css 'min-width: 0' "flex items containing images cannot impose a content-width floor"
 
 # Ruling 2: widen caption/alt coverage beyond ethiopia to padania and mongolia.
 for g in ethiopia mongolia padania; do

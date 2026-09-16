@@ -19,7 +19,6 @@
     {{ if not $alt }}{{ $alt = printf "%s — photograph %d of %d" $.Title (add $i 1) (len $images) }}{{ end }}
     <a class="tile" href="{{ $full.RelPermalink }}"
        style="--ar:{{ printf "%.4f" $ar }}"
-       data-index="{{ $i }}"
        data-full="{{ $full.RelPermalink }}"
        data-caption="{{ $caption | default $.Title }}">
       {{ partial "imageset.html" (dict
@@ -30,7 +29,7 @@
   {{ end }}
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph" tabindex="-1">
   <button class="lb-close" type="button" aria-label="Close">&times;</button>
   <button class="arrow" type="button" data-lb="-1" aria-label="Previous photograph">&lsaquo;</button>
   <figure class="print">

@@ -2,8 +2,9 @@
 """One-shot: photographs/portfolio/ -> a headless Hugo bundle.
 
 The 0010-0050 filename prefixes encode the running order on the homepage.
-That order becomes an explicit `resources` list so it no longer depends on
-how the filesystem happens to sort.
+Hugo orders page resources by filename, so those prefixes determine the
+running order; the explicit `resources` list only attaches captions, it
+does not reorder anything.
 
 These seven frames are also present in the mongolia gallery. Storing them
 twice is deliberate: the homepage selection is its own artefact and must

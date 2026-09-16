@@ -34,10 +34,12 @@
     if (!grid || !box) return;
 
     var tiles = [].slice.call(grid.querySelectorAll('.tile'));
+    if (!tiles.length) return;
     var img = document.getElementById('lb-img');
     var cap = document.getElementById('lb-cap');
     var num = document.getElementById('lb-num');
     var i = 0;
+    var opener = null;
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -48,8 +50,8 @@
       cap.textContent = t.getAttribute('data-caption') || '';
       num.textContent = pad(i + 1) + ' / ' + pad(tiles.length);
     }
-    function open(n) { i = n; paint(); box.classList.add('on'); }
-    function close() { box.classList.remove('on'); }
+    function open(n) { opener = tiles[n]; i = n; paint(); box.classList.add('on'); box.focus(); }
+    function close() { box.classList.remove('on'); if (opener) { opener.focus(); opener = null; } }
     function move(d) { i = (i + d + tiles.length) % tiles.length; paint(); }
 
     tiles.forEach(function (t, n) {
