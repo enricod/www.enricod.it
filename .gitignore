@@ -1,0 +1,10 @@
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Brainstorming companion (mockups + copied sample photographs)
+/.superpowers/
+
+# OS
+.DS_Store
