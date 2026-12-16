@@ -4,7 +4,7 @@
   <a class="back" href="/galleries/">&larr; Galleries</a>
   <h1>{{ .Title }}</h1>
   <div class="meta">{{ len $images }} photographs{{ with .Params.status }} — {{ . }}{{ else }}{{ with .Date }}{{ if not .IsZero }} — {{ .Format "2006" }}{{ end }}{{ end }}{{ end }}</div>
-  {{ with .Params.summary }}<p class="intro">{{ . }}</p>{{ end }}
+  {{ with .RawSummary }}<p class="intro">{{ . }}</p>{{ end }}
 </div>
 
 <div class="justified" id="grid">

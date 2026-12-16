@@ -41,9 +41,59 @@ RewriteRule ^galleries\.php$ https://www.enricod.it/galleries/ [R=301,L]
 RewriteRule ^about\.php$     https://www.enricod.it/about/     [R=301,L]
 </IfModule>
 
+# --- Header di sicurezza e cache ---
+#
+# Dentro IfModule: se l'hosting non avesse mod_headers, le direttive
+# Header darebbero un 500 su tutto il sito. Così, nel caso peggiore,
+# semplicemente non vengono inviate. Dopo il deploy verifica con:
+#   curl -sI https://www.enricod.it/
+#
+# "always" fa sì che gli header arrivino anche sulle risposte 301 e 404.
+<IfModule mod_headers.c>
+
+# CSP. Il sito carica solo risorse proprie: un CSS e un JS (con
+# fingerprint), i font in /fonts, le immagini generate da Hugo. Nessuno
+# script o <style> inline. L'unica eccezione sono gli attributi
+# style="--ar:…" della griglia delle gallerie, da qui style-src-attr.
+# Se in futuro aggiungi una risorsa esterna (un embed, un font da CDN,
+# analytics) va dichiarata qui, altrimenti il browser la blocca.
+Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+# Ridondante con frame-ancestors, per i browser vecchi.
+Header always set X-Frame-Options "DENY"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+# HSTS: dice al browser di usare solo https per questo host.
+# Parte con un giorno di proposito: un errore di HSTS non si annulla
+# dal server finché la durata non scade nei browser dei visitatori.
+# Dopo qualche settimana senza problemi, alza a max-age=31536000.
+# Niente includeSubDomains: gli altri sottodomini non sono di questo sito.
+Header always set Strict-Transport-Security "max-age=86400"
+
+# Cache. CSS e JS hanno l'hash del contenuto nel nome: quando cambiano,
+# cambia il nome, quindi si possono tenere in cache per un anno.
+<FilesMatch "\.(css|js)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+# Font, favicon e immagini: nomi stabili o quasi, un mese e poi si
+# riverifica.
+<FilesMatch "\.(woff2|jpe?g|png|webp|svg)$">
+  Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+# HTML: sempre riverificato, così un deploy si vede subito.
+<FilesMatch "\.html$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+
+</IfModule>
+
 # I vecchi link diretti alle immagini sotto /photographs/... restano 404,
-# come deciso in fase di progetto. Se cambi idea, queste due righe li
-# recuperano — i file esistono con lo stesso nome sotto i nuovi percorsi:
+# come deciso in fase di progetto. Nota: gli originali .jpg non vengono più
+# pubblicati (publishResources = false in hugo.toml), quindi queste due
+# righe da sole porterebbero a un 404. Funzionerebbero solo riattivando la
+# pubblicazione degli originali:
 #
 #   RewriteRule ^photographs/galleries/([^/]+)/small/(.+\.jpg)$ https://www.enricod.it/galleries/$1/$2 [R=301,L]
 #   RewriteRule ^photographs/portfolio/(.+\.jpg)$               https://www.enricod.it/portfolio/$1    [R=301,L]

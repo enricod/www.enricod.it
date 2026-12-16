@@ -8,8 +8,11 @@ disableKinds = ['taxonomy', 'term', 'rss']
   description = 'Photographs by Enrico Donelli. Brescia, Italy.'
 
 [imaging]
-  quality = 82
   resampleFilter = 'Lanczos'
+  [imaging.jpeg]
+    quality = 82
+  [imaging.webp]
+    quality = 82
   [imaging.exif]
     disableDate = true
     disableLatLong = true
@@ -19,3 +22,11 @@ disableKinds = ['taxonomy', 'term', 'rss']
 
 [minify.tdewolff.html]
   keepQuotes = true
+
+# Le foto originali nelle cartelle delle gallerie servono solo come sorgente
+# per le versioni WebP ridimensionate, che sono le uniche usate dalle pagine.
+# Senza questo Hugo pubblicherebbe anche gli originali: 40 MB in più sul
+# server, mai linkati, e con i loro metadati EXIF.
+[[cascade]]
+  [cascade.build]
+    publishResources = false

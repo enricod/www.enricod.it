@@ -3,6 +3,7 @@ title: Portfolio
 build:
   render: never
   list: never
+  publishResources: false
 resources:
   - src: 0010-20160718-IMG_4806.jpg
     title: 'Mongolia, 2016'

@@ -54,7 +54,16 @@ KEEP_OUTSIDE_DOCROOT = ("/conf", "/cgi-bin")
 
 def connect():
     # Di norma ~/.netrc; NETRC_FILE permette di indicarne un altro.
-    creds = netrc.netrc(os.environ.get("NETRC_FILE") or None).authenticators(HOST)
+    try:
+        creds = netrc.netrc(os.environ.get("NETRC_FILE") or None).authenticators(HOST)
+    except FileNotFoundError as e:
+        sys.exit(
+            f"file netrc non trovato ({e.filename}).\n"
+            "Crealo con le credenziali FTP e chmod 600:\n\n"
+            f"    machine {HOST}\n"
+            "    login enricod.it\n"
+            "    password LA-TUA-PASSWORD\n"
+        )
     if not creds:
         sys.exit(f"nessuna credenziale per {HOST} nel file netrc")
     login, _, password = creds
@@ -156,7 +165,10 @@ def main():
         for kind, p, _ in reversed(list(walk(f, STAGING))):
             (f.delete if kind == "file" else f.rmd)(p)
         f.rmd(STAGING)
-    except ftplib.error_perm:
+    except (ftplib.error_perm, ftplib.error_temp):
+        # Lo staging di norma non esiste. A seconda del server, LIST su una
+        # cartella inesistente risponde 550 (error_perm) o 450 (error_temp,
+        # è il caso di TopHost): in entrambi i casi non c'è nulla da pulire.
         pass
     f.mkd(STAGING)
     made, done = set(), 0
