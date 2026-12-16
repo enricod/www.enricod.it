@@ -22,7 +22,7 @@ contains assets/css/site.css 'calc(var(--ar) * 140px)'    "galleries-index cover
 contains assets/css/site.css 'min-width: 0' "flex items containing images cannot impose a content-width floor"
 
 # Ruling 2: widen caption/alt coverage beyond ethiopia to padania and mongolia.
-for g in ethiopia mongolia padania; do
+for g in $(galleries); do
   if grep -oE 'alt="[^"]*"' "public/galleries/$g/index.html" | grep -qE 'alt="[^"]*\.jpg"'; then
     no "$g: no alt text is a raw filename"
   else
@@ -34,4 +34,4 @@ for g in ethiopia mongolia padania; do
     ok "$g: no caption is a raw filename"
   fi
 done
-contains public/galleries/padania/index.html 'photograph 1 of 8' "padania uncaptioned tiles get a positional alt"
+contains public/galleries/padania/index.html "photograph 1 of $(gallery_count padania)" "padania uncaptioned tiles get a positional alt"

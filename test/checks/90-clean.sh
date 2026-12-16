@@ -7,6 +7,7 @@ done
 
 missing_file bower.json "bower.json removed"
 
-# content survived the deletion
+# content survived the deletion: the migration brought 141 photographs.
+# Almeno 141, non esattamente: aggiungerne di nuove è normale.
 n=$(find content -name '*.jpg' | wc -l)
-[ "$n" -eq 141 ] && ok "all 141 photographs live in content/" || no "photographs in content/ (got $n, want 141)"
+[ "$n" -ge 141 ] && ok "the 141 migrated photographs live in content/ ($n)" || no "photographs in content/ (got $n, want at least 141)"

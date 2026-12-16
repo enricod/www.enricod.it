@@ -16,3 +16,12 @@ count_re_is(){
   local n; n=$(grep -oE -- "$2" "$1" 2>/dev/null | wc -l)
   [ "$n" -eq "$3" ] && ok "$4 ($n)" || no "$4 (got $n, want $3)"
 }
+
+# Le foto del portfolio (la home). Stessi formati che Hugo tratta come immagini.
+portfolio_images(){ ls content/portfolio/*.jpg content/portfolio/*.jpeg content/portfolio/*.png content/portfolio/*.webp 2>/dev/null; }
+portfolio_count(){ portfolio_images | wc -l; }
+
+# Le gallerie: ogni cartella in content/galleries/ con un index.md.
+galleries(){ for d in content/galleries/*/; do [ -f "$d/index.md" ] && basename "$d"; done; }
+gallery_images(){ ls content/galleries/"$1"/*.jpg content/galleries/"$1"/*.jpeg content/galleries/"$1"/*.png content/galleries/"$1"/*.webp 2>/dev/null; }
+gallery_count(){ gallery_images "$1" | wc -l; }
